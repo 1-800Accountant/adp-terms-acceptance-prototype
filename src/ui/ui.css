@@ -1,0 +1,547 @@
+/**
+ * src/ui — local portal-styled component library (Task 3, portal-reskin v2).
+ * Every value comes from src/styles/tokens.css (var(--token)); no raw visual values
+ * that exist as tokens. Class prefix: pui2-.
+ *
+ * BUTTON VARIANT MAPPING DECISION (from docs/design-refs/components-buttons.png,
+ * figma 1:4564): the portal dashboard button system is Primary = solid BLUE
+ * contained button, Secondary = blue outline, Tertiary = blue text button. Orange
+ * (--color-primary #f15f22) is reserved for VTO CTAs only — it is NOT the dashboard
+ * primary, so no Button variant renders orange. The v1 prop names map onto that
+ * system as follows:
+ *   variant 'primary'   -> solid blue contained (--color-action, hover --color-action-hover)
+ *   variant 'teal'      -> the Figma Secondary style: blue outline, blue text
+ *                          (v1 used teal for affirmative submits; the portal system's
+ *                          paired lower-emphasis button is the blue outline)
+ *   variant 'secondary' -> outlined neutral (ink text, --border-default outline)
+ *   variant 'text'      -> the Figma Tertiary text button (blue text, no chrome)
+ *   variant 'danger'    -> contained --color-error (destructive confirms)
+ * Button heights per figma 1:4564 (36/40/42): default 40px, small 32px (matches the
+ * 32px compact inputs). Exception: variant 'text' is height auto (inline flow) — the
+ * Figma tertiary spec shows bare blue text with no fixed-height container, and v1
+ * portal-ui shipped height:auto; the 35 existing 'text' usages sit in table rows and
+ * card headers where density matters.
+ *
+ * KPI note: portal-ui rendered KpiCard values in the mono face; the Figma dashboard
+ * (dashboard-overview.png, figma 655:18251) shows KPI dollar figures in Poppins
+ * semibold, so the value uses --font-family-base + semibold with tabular numerals.
+ *
+ * What this file intentionally does NOT cover (Task 6 = screen CSS):
+ * tables, page scaffolding/chrome, nav, microlabels, toasts/snackbars, alerts,
+ * checkboxes/switches, and any screen-specific layout.
+ */
+
+/* ---------------------------------------------------------------- Button */
+.pui2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  height: 40px;
+  padding: 0 var(--space-16);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.pui2-btn:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.pui2-btn--sm {
+  height: 32px;
+  padding: 0 var(--space-12);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+
+.pui2-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* primary: portal dashboard Primary — solid blue contained (figma 1:4564) */
+.pui2-btn--primary {
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: var(--text-inverse);
+  box-shadow: var(--elev-0);
+}
+.pui2-btn--primary:hover:not(:disabled) {
+  background: var(--color-action-hover);
+  border-color: var(--color-action-hover);
+}
+.pui2-btn--primary:disabled {
+  background: var(--icon-inactive);
+  border-color: transparent;
+  color: var(--text-inverse-disabled);
+}
+
+/* teal: the Figma Secondary style — blue outline paired with primary */
+.pui2-btn--teal {
+  background: var(--color-surface);
+  border-color: var(--color-action);
+  color: var(--color-action);
+}
+.pui2-btn--teal:hover:not(:disabled) {
+  background: var(--color-surface-info);
+  border-color: var(--color-action-hover);
+  color: var(--color-action-hover);
+}
+.pui2-btn--teal:disabled {
+  border-color: var(--icon-inactive);
+  color: var(--text-disabled);
+}
+
+/* secondary: outlined neutral */
+.pui2-btn--secondary {
+  background: var(--color-surface);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+.pui2-btn--secondary:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+.pui2-btn--secondary:disabled {
+  border-color: var(--icon-inactive);
+  color: var(--text-disabled);
+}
+
+/* text: the Figma Tertiary text button — inline flow, no fixed height (see header) */
+.pui2-btn--text {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-action);
+  padding: 0 var(--space-8);
+  height: auto;
+}
+.pui2-btn--text:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-action-hover);
+}
+.pui2-btn--text:disabled {
+  color: var(--text-disabled);
+}
+
+/* danger: contained destructive */
+.pui2-btn--danger {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--text-inverse);
+}
+.pui2-btn--danger:hover:not(:disabled) {
+  background: var(--red-800);
+  border-color: var(--red-800);
+}
+.pui2-btn--danger:disabled {
+  background: var(--icon-inactive);
+  border-color: transparent;
+  color: var(--text-inverse-disabled);
+}
+
+/* ------------------------------------------------------------ IconButton */
+.pui2-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--icon-default);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+.pui2-icon-btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+.pui2-icon-btn:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+.pui2-icon-btn__dot {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-error);
+}
+
+/* ------------------------------------------------------------------ Card */
+/* Figma 592:15450: flat white surface, 1px ink-20% outline, no drop shadow. */
+.pui2-card {
+  background: var(--color-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-16);
+}
+.pui2-card--pad {
+  padding: var(--space-24);
+}
+
+/* --------------------------------------------------------------- KpiCard */
+.pui2-kpi {
+  background: var(--color-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.pui2-kpi__label {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+}
+.pui2-kpi__value {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-xl);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+.pui2-kpi__delta {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+}
+.pui2-kpi__delta--positive {
+  color: var(--text-success);
+}
+.pui2-kpi__delta--negative {
+  color: var(--text-error);
+}
+.pui2-kpi__delta--neutral {
+  color: var(--text-secondary);
+}
+
+/* ------------------------------------------------------------ Chip / Pill */
+/* Figma 248:10899 status chips: tinted fill, dark status text, pill radius. */
+.pui2-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+.pui2-chip--success {
+  background: var(--color-surface-teal-light);
+  color: var(--text-success);
+}
+.pui2-chip--warning {
+  background: var(--yellow-100);
+  color: var(--text-warning);
+}
+.pui2-chip--error {
+  background: var(--color-surface-red-light);
+  color: var(--icon-urgent-heavy);
+}
+.pui2-chip--info {
+  background: var(--color-surface-info);
+  color: var(--color-action-hover);
+}
+.pui2-chip--neutral {
+  background: var(--icon-bg-generic);
+  color: var(--text-secondary);
+}
+.pui2-chip--brand {
+  background: var(--color-surface-orange-light);
+  color: var(--orange-700);
+}
+
+/* ------------------------------------------------------------------ Tabs */
+.pui2-tabs {
+  display: flex;
+  gap: var(--space-8);
+  border-bottom: 1px solid var(--border-default);
+}
+.pui2-tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: var(--space-8) var(--space-12);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+.pui2-tab:hover {
+  color: var(--text-primary);
+  background: var(--color-surface-hover);
+}
+.pui2-tab:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+.pui2-tab--active {
+  color: var(--text-primary);
+  border-bottom-color: var(--color-brand-green);
+}
+
+/* -------------------------------------------------------- Dialog / Modal */
+.pui2-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal-raised);
+  background: var(--color-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-24);
+}
+.pui2-dialog {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dialog);
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - var(--space-96));
+  display: flex;
+  flex-direction: column;
+}
+.pui2-dialog--wide {
+  max-width: 760px;
+}
+.pui2-dialog:focus {
+  outline: none; /* programmatic focus target on open; not keyboard-reachable */
+}
+.pui2-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-24) var(--space-24) var(--space-8);
+}
+.pui2-dialog__title {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+.pui2-dialog__close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) 0 auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--icon-default);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+.pui2-dialog__close:hover {
+  background: var(--color-surface-hover);
+}
+.pui2-dialog__close:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+.pui2-dialog__body {
+  padding: var(--space-8) var(--space-24) var(--space-24);
+  overflow-y: auto;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  color: var(--text-primary);
+}
+.pui2-dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-24);
+  border-top: 1px solid var(--border-default);
+}
+
+/* ----------------------------------------------------------------- Field */
+.pui2-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.pui2-field__label {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+.pui2-field__hint {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  color: var(--text-secondary);
+}
+.pui2-field__hint--error {
+  color: var(--text-error);
+}
+
+/* -------------------------------------------- Input / Select / Textarea */
+.pui2-input,
+.pui2-select,
+.pui2-textarea {
+  width: 100%;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+  color: var(--text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-12);
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+.pui2-input,
+.pui2-select {
+  height: 40px;
+}
+.pui2-input--sm,
+.pui2-select--sm {
+  height: 32px;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+.pui2-textarea {
+  padding: var(--space-8) var(--space-12);
+  min-height: 80px;
+  resize: vertical;
+}
+.pui2-input::placeholder,
+.pui2-textarea::placeholder {
+  color: var(--text-disabled);
+}
+.pui2-input:hover:not(:disabled),
+.pui2-select:hover:not(:disabled),
+.pui2-textarea:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+.pui2-input:focus-visible,
+.pui2-select:focus-visible,
+.pui2-textarea:focus-visible {
+  border-color: var(--color-action);
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+.pui2-input--error,
+.pui2-select--error,
+.pui2-textarea--error {
+  border-color: var(--border-error);
+}
+.pui2-input:disabled,
+.pui2-select:disabled,
+.pui2-textarea:disabled {
+  color: var(--text-disabled);
+  background: var(--color-surface-secondary);
+  cursor: not-allowed;
+}
+
+/* Custom chevron (figma 281:14903) drawn with gradients so the color stays a token. */
+.pui2-select {
+  appearance: none;
+  padding-right: var(--space-32);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--icon-default) 50%),
+    linear-gradient(135deg, var(--icon-default) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 13px) 50%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* --------------------------------------------------------------- Spinner */
+.pui2-spinner {
+  display: inline-block;
+  border-style: solid;
+  border-color: var(--color-brand-green);
+  border-top-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: pui2-spin 0.8s linear infinite;
+}
+@keyframes pui2-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------------- Avatar */
+/* Figma 156:8730 letter style: teal icon background, dark savings-teal letters. */
+.pui2-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--icon-bg-savings);
+  color: var(--icon-savings);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  overflow: hidden;
+  flex-shrink: 0;
+  user-select: none;
+}
+.pui2-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ------------------------------------------------------------ EmptyState */
+.pui2-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-32) var(--space-24);
+  color: var(--text-secondary);
+}
+.pui2-empty__icon {
+  margin-bottom: var(--space-8);
+  color: var(--icon-generic);
+}
+.pui2-empty__title {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+.pui2-empty__description {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  max-width: 420px;
+}
+.pui2-empty__action {
+  margin-top: var(--space-16);
+}

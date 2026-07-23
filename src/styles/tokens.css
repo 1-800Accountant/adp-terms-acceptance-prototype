@@ -1,0 +1,311 @@
+/**
+ * Design tokens — extracted from Figma "Design System – The IRS" (file a7u710jtaxPbo0cXmyNnfB)
+ * cross-checked against portal-web/src/variables/colors.ts (the shipped truth) and
+ * portal-web/src/styles/ThemeCustom.tsx (MUI theme: spacing, breakpoints, shadows, z-index).
+ *
+ * Source frames (see docs/design-refs/README.md for screenshots):
+ *   - Foundations - Colors      figma 837:35236
+ *   - Foundations - Typography  figma 9:7183
+ *   - Components - Buttons      figma 1:4564
+ *   - Components - Cards        figma 592:15450
+ *   - Components - Dialog       figma 1:4127
+ *   - Components - Dropdowns    figma 281:14903
+ *   - Components - Snack Bar    figma 9:6776
+ *
+ * Rule applied: where Figma and portal-web disagree, portal-web wins; the comment shows both.
+ * Alias convention: values are hex-duplicated (no var() chains) for greppability — search any
+ * hex and you find every token carrying it; semantic aliases repeat the raw value.
+ * Imported globally via src/main.tsx (before app.css); ui.css and app.css consume it.
+ *
+ * COLLISION DECISION (executed in Task 5): app.css's legacy :root block (v1 tokens)
+ * was deleted in the same commit that first imported tokens.css. Colliding names
+ * after the px-encoded spacing rename (v1 value vs tokens.css value):
+ *   --border-default  #0000001F vs #12172433
+ *   --border-strong   #12172433 vs #979797
+ *   --border-subtle   #0000000A vs #cdcdcd
+ *   --orange-700      #FFF6E5   vs #a85700
+ *   --green-400       #148672   vs #3af0b4
+ *   --green-700       #274F54   vs #009a67
+ *   --space-2         8px       vs 2px
+ *   --space-4         16px      vs 4px
+ * Same-name same-value duplicates (benign, but delete the v1 copy anyway):
+ *   --radius-sm/-md/-lg/-pill, --font-mono, --motion-fast/-base/-ease
+ */
+
+:root {
+    /* ================================================================
+     * COLOR — BRAND & ACTION
+     * ================================================================ */
+    --color-primary: #f15f22;             /* figma 837:35236 Classic/orange + Button/primary; portal-web colors.ts primary — agree */
+    --color-primary-disabled: #f0c4b6;    /* portal-web colors.ts disabledPrimary (no figma equivalent) */
+    --color-secondary: #3f5261;           /* figma 837:35236 Classic/slate; portal-web colors.ts secondary — agree */
+    --color-tertiary: #3b7a80;            /* figma 837:35236 Classic/teal; portal-web colors.ts tertiary — agree */
+    --color-brand-green: #2da38d;         /* portal-web colors.ts primaryGreen (MUI palette.primary.main in ThemeCustom.tsx; not in figma sheet) */
+    --color-action: #0085d4;              /* figma 837:35236 Classic/blue + Button/secondary; portal-web colors.ts blue1600 — agree */
+    --color-action-alt: #0090e6;          /* figma 1:4127 Button/Blue; portal-web colors.ts blue800 — agree (dashboard CTA blue) */
+    --color-secondary-teal: #6eb8b2;      /* figma 837:35236 New/teal (secondary teal on color sheet) */
+    --color-secondary-green: #00b67a;     /* figma 837:35236 New/green (secondary) */
+    --color-error: #e0284a;               /* figma 837:35236 Button/Error; portal-web colors.ts red400 — agree */
+    --color-warning: #ffcf7c;             /* portal-web colors.ts yellow100 WINS; figma 837:35236 Classic/yellow is #ffd470 */
+    --color-success: #23804e;             /* figma 837:35236 Values/Green/700 + Text/Other/success; portal-web colors.ts green1900 — agree */
+    --color-info: #0085d4;                /* alias of --color-action */
+    --color-action-tertiary: #31646b;     /* figma 9:6241 Button/tertiary (same value as Text/Other/highlighted) */
+
+    /* Interaction states (no hover/focus spec in the Figma frames — derived, sources noted) */
+    --color-primary-hover: #de571f;       /* portal-web colors.ts orange500 (v1 app.css uses it as CTA hover) */
+    --color-action-hover: #0065a0;        /* figma 837:35236 blue/800 — one ramp step below action #0085d4; portal-web colors.ts blue1300 — agree */
+    --color-surface-hover: #00000014;     /* portal-web colors.ts grey600 (v1 app.css --bg-hover) */
+    --focus-ring: #2da38d;                /* derived: portal-web colors.ts primaryGreen (MUI palette.primary.main; v1 app.css focus color). Not specified in figma 1:4564 or 209:9328 */
+    --focus-ring-width: 2px;              /* derived: v1 convention; no figma spec */
+    --focus-ring-offset: 2px;             /* derived: v1 convention; no figma spec */
+
+    /* ================================================================
+     * COLOR — SURFACES & BACKGROUNDS
+     * ================================================================ */
+    --color-surface: #ffffff;             /* figma 837:35236 Background/Primary Background; portal-web colors.ts primaryWhite — agree */
+    --color-surface-secondary: #f9f9f9;   /* figma 837:35236 Background/Secondary Background; portal-web colors.ts grey3400 — agree */
+    --color-surface-tertiary: #ededed;    /* figma 9:7183 Background/Tertiary Background */
+    --color-surface-grey: #f2f2f2;        /* figma 837:35236 Background/grey light */
+    --color-surface-off-white: #f7f7f7;   /* figma 837:35236 New/off white; portal-web colors.ts grey3300 — agree */
+    --color-surface-inverse: #121724;     /* figma 837:35236 Background/black; portal-web colors.ts black200 — agree */
+    --color-surface-orange-light: #fdebd6; /* figma 837:35236 Background/orange light; portal-web colors.ts has no exact match (orange700 #FFF6E5 closest) */
+    --color-surface-teal-light: #aaf2dc;  /* figma 837:35236 Background/teal light; portal-web colors.ts green1400 — agree */
+    --color-surface-green-light: #c2fce9; /* figma 837:35236 Background/green light */
+    --color-surface-blue-light: #a3dcfe;  /* figma 837:35236 Background/blue light (note: figma New/light blue #dceefa also exists) */
+    --color-surface-red-light: #f7c9d1;   /* figma 837:35236 Background/red light */
+    --color-surface-nav-selected: #ddf0ed; /* figma 837:35236 Background/navigation selected */
+    --color-surface-info: #e6f6ff;        /* figma 9:6241 — the Default (info) inline alert fills with blue/100 #e6f6ff; NOT Background/blue light #a3dcfe (stronger promo tint) nor New/light blue #dceefa */
+    --color-scrim: rgba(0, 0, 0, 0.5);    /* MUI default backdrop; figma 1:4127 dialog spec shows no backdrop — portal-web ships MUI default */
+
+    /* ================================================================
+     * COLOR — TEXT
+     * ================================================================ */
+    --text-primary: #121724e8;            /* figma 837:35236 Text/Black/dark (91% black); portal-web colors.ts black100 — agree */
+    --text-secondary: #121724a6;          /* figma 837:35236 Text/Black/medium (65%); portal-web colors.ts grey400 — agree */
+    --text-disabled: #1217246b;           /* figma 837:35236 Text/Black/disabled (42%); portal-web colors.ts grey800 — agree */
+    --text-inverse: #ffffff;              /* figma 837:35236 Text/White/dark; portal-web colors.ts primaryWhite — agree */
+    --text-inverse-secondary: #ffffffd1;  /* figma 837:35236 Text/White/medium; portal-web colors.ts teal100 — agree */
+    --text-inverse-disabled: #ffffff87;   /* figma 837:35236 Text/White/disabled; portal-web colors.ts white100 — agree */
+    --text-link: #0085d4;                 /* figma 837:35236 Text/Other/link; portal-web colors.ts blue1600 — agree */
+    --text-error: #e0284a;                /* figma 837:35236 Text/Other/error; portal-web colors.ts red400 — agree */
+    --text-success: #23804e;              /* figma 837:35236 Text/Other/success; portal-web colors.ts green1900 — agree */
+    --text-highlighted: #31646b;          /* figma 837:35236 Text/Other/highlighted variable; figma color-sheet static text says #287D74 — variable wins */
+    --text-warning: #784e03;              /* portal-web colors.ts yellow700 WINS (semantic warning-text slot; v1 app.css --status-warning); figma ramp yellow/700 is #816b00 */
+
+    /* ================================================================
+     * COLOR — BORDERS / OUTLINES
+     * ================================================================ */
+    --border-default: #12172433;          /* figma 837:35236 Outline/grey (20% ink); portal-web colors.ts grey200 — agree */
+    --border-strong: #979797;             /* figma 9:7183 Strokes/Primary */
+    --border-subtle: #cdcdcd;             /* figma 9:7183 Strokes/Secondary */
+    --border-teal: #3b7a80;               /* figma 837:35236 Outline/teal; portal-web colors.ts green200 — agree */
+    --border-blue: #0085d4;               /* figma 837:35236 Outline/blue */
+    --border-error: #e0284a;              /* figma 837:35236 (Stroke red on color sheet) */
+    --border-orange-light: #fac9a9;       /* figma 837:35236 Outline/orange light */
+
+    /* ================================================================
+     * COLOR — ICONS & ICON BACKGROUNDS
+     * ================================================================ */
+    --icon-default: #595959;              /* figma 837:35236 Icon/default */
+    --icon-dark: #252525;                 /* figma 837:35236 Icon/Dark */
+    --icon-inverse: #ffffff;              /* figma 837:35236 Icon/white */
+    --icon-blue: #0085d4;                 /* figma 837:35236 Icon/blue */
+    --icon-inactive: #12172433;           /* figma 1:4564 Icon/default inactive */
+    --icon-urgent: #b7213d;               /* figma 837:35236 Icon/urgent (tax-plan special) */
+    --icon-urgent-heavy: #941a31;         /* figma 837:35236 Icon/urgent heavy */
+    --icon-savings: #274f54;              /* figma 837:35236 Icon/savings; portal-web colors.ts green700 — agree */
+    --icon-generic: #8b8b8b;              /* figma 837:35236 Icon/generic */
+    --icon-bg-urgent: #f7c9d1;            /* figma 837:35236 Icon Backgrounds/urgent */
+    --icon-bg-urgent-heavy: #f3a9b6;      /* figma 837:35236 Icon Backgrounds/urgent heavy */
+    --icon-bg-savings: #89d3c6;           /* figma 837:35236 Icon Backgrounds/savings; portal-web colors.ts teal200 — agree */
+    --icon-bg-generic: #eeeeee;           /* figma 837:35236 Icon Backgrounds/generic */
+    --icon-bg-blue: #daf1ff;              /* figma 837:35236 Icon Backgrounds/other */
+
+    /* ================================================================
+     * COLOR — PRIMITIVE RAMPS ("Additional Values" sheet, figma 837:35236)
+     * Use semantic tokens above in components; ramps are for charts/edge cases.
+     * ================================================================ */
+    /* Orange */
+    --orange-100: #ffefde;                /* figma 837:35236 */
+    --orange-200: #ffe0bf;                /* figma 837:35236 */
+    --orange-300: #ffc17d;                /* figma 837:35236 */
+    --orange-400: #ffa23e;                /* figma 837:35236 */
+    --orange-600: #d36e00;                /* figma 837:35236 (500 not published as variable) */
+    --orange-700: #a85700;                /* figma 837:35236 */
+    --orange-800: #7f4200;                /* figma 837:35236 */
+    --orange-900: #542c00;                /* figma 837:35236 */
+    --orange-1000: #2b1600;               /* figma 837:35236 */
+    /* Green */
+    --green-100: #d8fff2;                 /* figma 837:35236 */
+    --green-200: #b5ffe6;                 /* figma 837:35236 */
+    --green-300: #67ffcd;                 /* figma 837:35236 */
+    --green-400: #3af0b4;                 /* figma 837:35236 */
+    --green-500: #20d69a;                 /* figma 837:35236 */
+    --green-600: #07bd81;                 /* figma 837:35236 */
+    --green-700: #009a67;                 /* figma 837:35236 */
+    --green-800: #00744e;                 /* figma 837:35236 */
+    --green-900: #004d34;                 /* figma 837:35236 */
+    --green-1000: #00271a;                /* figma 837:35236 */
+    /* Teal */
+    --teal-100: #d5fffa;                  /* figma 837:35236; portal-web colors.ts teal500/green1500 — agree */
+    --teal-200: #affff6;                  /* figma 837:35236 */
+    --teal-300: #68faea;                  /* figma 837:35236 */
+    --teal-400: #4fe1d1;                  /* figma 837:35236; portal-web colors.ts teal600 — agree */
+    --teal-500: #35c7b7;                  /* figma 837:35236 */
+    --teal-600: #1cae9e;                  /* figma 837:35236 */
+    --teal-700: #029484;                  /* figma 837:35236 */
+    --teal-800: #007064;                  /* figma 837:35236; portal-web colors.ts teal800 — agree */
+    --teal-900: #004a42;                  /* figma 837:35236 */
+    --teal-1000: #002622;                 /* figma 837:35236 */
+    /* Blue */
+    --blue-100: #e6f6ff;                  /* figma 837:35236 */
+    --blue-200: #cfedff;                  /* figma 837:35236 */
+    --blue-300: #9ddbff;                  /* figma 837:35236; portal-web colors.ts blue1200 — agree */
+    --blue-400: #6dc9ff;                  /* figma 837:35236; portal-web colors.ts blue1400 — agree */
+    --blue-500: #3bb6ff;                  /* figma 837:35236 */
+    --blue-600: #0aa4ff;                  /* figma 837:35236 */
+    --blue-700: #0085d4;                  /* figma 837:35236; portal-web colors.ts blue1600 — agree */
+    --blue-800: #0065a0;                  /* figma 837:35236; portal-web colors.ts blue1300 — agree */
+    --blue-900: #00436a;                  /* figma 837:35236 */
+    --blue-1000: #002236;                 /* figma 837:35236 */
+    /* Grey (figma ramp; NOTE portal-web greys are a different, unnumbered system — see colors.ts) */
+    --grey-100: #edf3f6;                  /* figma 837:35236; portal-web colors.ts slate900 — agree */
+    --grey-200: #e1e7ea;                  /* figma 837:35236 */
+    --grey-300: #c7cdd0;                  /* figma 837:35236 */
+    --grey-400: #aeb4b7;                  /* figma 837:35236 */
+    --grey-500: #949a9d;                  /* figma 837:35236 */
+    --grey-600: #7b8184;                  /* figma 837:35236 */
+    --grey-700: #61676a;                  /* figma 837:35236; portal-web colors.ts grey2900 — agree */
+    --grey-800: #484e51;                  /* figma 837:35236 */
+    --grey-900: #2e3437;                  /* figma 837:35236 */
+    --grey-1000: #151b1e;                 /* figma 837:35236 */
+    /* Red */
+    --red-100: #ffecef;                   /* figma 837:35236 */
+    --red-200: #ffdae1;                   /* figma 837:35236; portal-web colors.ts red1100 — agree */
+    --red-300: #ffb4c2;                   /* figma 837:35236 */
+    --red-400: #ff8fa4;                   /* figma 837:35236 */
+    --red-500: #ff6985;                   /* figma 837:35236 */
+    --red-600: #fd4567;                   /* figma 837:35236 */
+    --red-700: #e32b4d;                   /* figma 837:35236 */
+    --red-800: #ca1234;                   /* figma 837:35236 */
+    --red-900: #9f001d;                   /* figma 837:35236 */
+    --red-1000: #51000f;                  /* figma 837:35236 */
+    /* Yellow (partial ramp — only these published as variables) */
+    --yellow-100: #fff5c1;                /* figma 1:4564 */
+    --yellow-300: #ffd60b;                /* figma 1:4564 */
+    --yellow-600: #a28700;                /* figma 837:35236; portal-web colors.ts yellow900 — agree */
+    --yellow-700: #816b00;                /* figma 837:35236; portal-web colors.ts yellow700 is #784E03 — differs, figma kept (ramp primitive) */
+    /* Classic beige (legacy tertiary set, figma 592:15450) */
+    --beige-100: #efe7da;                 /* figma 592:15450 03.Tertiary/Beige/100; portal-web colors.ts beige100 — agree */
+    --beige-500: #9e9990;                 /* figma 592:15450 03.Tertiary/Beige/500 */
+    --beige-600: #8a857d;                 /* figma 837:35236 Classic/beige */
+
+    /* ================================================================
+     * TYPOGRAPHY — Poppins primary, Inter secondary (figma 9:7183);
+     * portal-web ThemeCustom.tsx ships 'Poppins, Roboto, Helvetica, Arial, sans-serif'
+     * ================================================================ */
+    --font-family-base: 'Poppins', 'Inter', 'Roboto', 'Helvetica', 'Arial', sans-serif; /* figma 9:7183 + portal-web ThemeCustom.tsx */
+    --font-mono: Menlo, 'source-code-pro', Monaco, Consolas, 'Courier New', monospace;  /* v1 app.css convention — computed figures in table columns (money and hours); no figma/portal-web mono spec */
+
+    --font-weight-light: 300;             /* figma 9:7183 Light */
+    --font-weight-regular: 400;           /* figma 9:7183 font-weight/regular */
+    --font-weight-medium: 500;            /* figma 9:7183 font-weight/medium */
+    --font-weight-semibold: 600;          /* figma 9:7183 font-weight/semibold */
+    --font-weight-bold: 700;              /* figma 9:7183 font-weight/bold */
+
+    /* Type scale — figma names sizes after vehicles (Bike → Semi). font-size/N + line-height/N variables. */
+    --font-size-xxs: 10px;                /* figma 9:7183 font-size/0 "Bike" */
+    --font-size-xs: 12px;                 /* figma 9:7183 font-size/1 "Moped" */
+    --font-size-sm: 14px;                 /* figma 9:7183 font-size/2 "Motorcycle" */
+    --font-size-md: 16px;                 /* figma 9:7183 font-size/3 "Car" (body default) */
+    --font-size-lg: 18px;                 /* figma 9:7183 font-size/4 "Hatchback" */
+    --font-size-xl: 24px;                 /* figma 9:7183 font-size/5 "SUV" */
+    --font-size-2xl: 28px;                /* figma 9:7183 font-size/6 "Truck" */
+    --font-size-3xl: 36px;                /* figma 9:7183 font-size/7 "Van" */
+    --font-size-4xl: 56px;                /* figma 9:7183 font-size/8 "Bus" */
+    --font-size-5xl: 72px;                /* figma 9:7183 font-size/9 "Semi" */
+
+    --line-height-xxs: 16px;              /* figma 9:7183 line-height/0 (Bike, Moped) */
+    --line-height-xs: 16px;               /* figma 9:7183 line-height/0 */
+    --line-height-sm: 20px;               /* figma 9:7183 line-height/1 */
+    --line-height-md: 24px;               /* figma 9:7183 line-height/2 (Car, Hatchback) */
+    --line-height-lg: 24px;               /* figma 9:7183 line-height/2 */
+    --line-height-xl: 36px;               /* figma 9:7183 line-height/4 variable; static spec table shows 32px — variable wins */
+    --line-height-2xl: 40px;              /* figma 9:7183 line-height/5 */
+    --line-height-3xl: 48px;              /* figma 9:7183 line-height/6 */
+    --line-height-4xl: 80px;              /* figma 9:7183 line-height/7 variable; static spec table shows 72px — variable wins */
+    --line-height-5xl: 112px;             /* figma 9:7183 line-height/8 */
+
+    --letter-spacing-none: 0;             /* figma 9:7183 Letter-Spacing/0 (default for all v2 styles) */
+
+    /* ================================================================
+     * SPACING — figma Primitive Sizing "Space-N" ladder (names encode px);
+     * portal-web ThemeCustom.tsx MUI spacing array [4,8,12,16,24,32,40,48,56,64,72,80,96]
+     * Named spacers confirmed by variables: XXS=4 (figma 1:4127), S=8 (figma 9:7183), L=16 (figma 837:35236)
+     * ================================================================ */
+    /* px-encoded names matching figma's own Space-N convention (name = value in px) */
+    --space-2: 2px;                       /* figma Primitive Sizing Space-2 */
+    --space-4: 4px;                       /* figma Primitive Sizing Space-4 = Spacers/XXS; portal-web spacing[0] — agree */
+    --space-8: 8px;                       /* figma Primitive Sizing Space-8 = Spacers/S; portal-web spacing[1] — agree */
+    --space-12: 12px;                     /* portal-web ThemeCustom.tsx spacing[2] (no figma Space-12) */
+    --space-16: 16px;                     /* figma Primitive Sizing Space-16 = Spacers/L; portal-web spacing[3] — agree */
+    --space-24: 24px;                     /* figma Primitive Sizing Space-24; portal-web spacing[4] — agree */
+    --space-32: 32px;                     /* figma Primitive Sizing Space-32; portal-web spacing[5] — agree */
+    --space-40: 40px;                     /* figma Primitive Sizing Space-40; portal-web spacing[6] — agree */
+    --space-48: 48px;                     /* figma Primitive Sizing Space-48; portal-web spacing[7] — agree */
+    --space-56: 56px;                     /* figma Primitive Sizing Space-56; portal-web spacing[8] — agree */
+    --space-64: 64px;                     /* figma Primitive Sizing Space-64; portal-web spacing[9] — agree */
+    --space-72: 72px;                     /* figma Primitive Sizing Space-72; portal-web spacing[10] — agree */
+    --space-80: 80px;                     /* figma Primitive Sizing Space-80; portal-web spacing[11] — agree */
+    --space-96: 96px;                     /* figma Primitive Sizing Space-96; portal-web spacing[12] — agree */
+
+    /* ================================================================
+     * RADII — Spacers/Radius_Primary = radius/sm = 4 (figma 837:35236, 9:7183);
+     * observed corner radii in component frames: 4, 8, 16, 24, 32 (figma 592:15450),
+     * pill buttons 24–48 (figma 1:4564)
+     * ================================================================ */
+    --radius-sm: 4px;                     /* figma 9:7183 radius/sm + Spacers/Radius_Primary (buttons, inputs, cards default) */
+    --radius-md: 8px;                     /* figma 592:15450 observed (inner card panels) */
+    --radius-lg: 16px;                    /* figma 592:15450 observed (large cards) */
+    --radius-xl: 24px;                    /* figma 592:15450 / 9:6776 observed (toast, upsell pills) */
+    --radius-2xl: 32px;                   /* figma 592:15450 observed */
+    --radius-pill: 999px;                 /* convention for fully-rounded chips/pill buttons (figma 1:4564 pills are 24–48) */
+
+    /* ================================================================
+     * SHADOWS / ELEVATION — figma frames use the MUI elevation ladder;
+     * portal-web ships default MUI shadows (ThemeCustom.tsx overrides none globally).
+     * --elev-N values are the standard MUI elevations (reference).
+     * ================================================================ */
+    --elev-0: none;                                                                                                  /* portal-web MUI elevation 0 (contained buttons: boxShadow none) */
+    --elev-1: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);   /* portal-web MUI elevation 1; matches figma 9:6776 snack-bar shadow */
+    --elev-2: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);   /* portal-web MUI elevation 2 */
+    --elev-4: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 0, 0, 0.14), 0px 1px 10px 0px rgba(0, 0, 0, 0.12);  /* portal-web MUI elevation 4 (app bar) */
+    --elev-8: 0px 5px 5px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px 1px rgba(0, 0, 0, 0.14), 0px 3px 14px 2px rgba(0, 0, 0, 0.12); /* portal-web MUI elevation 8; matches figma 281:14903 dropdown shadow */
+    --elev-16: 0px 8px 10px -5px rgba(0, 0, 0, 0.2), 0px 16px 24px 2px rgba(0, 0, 0, 0.14), 0px 6px 30px 5px rgba(0, 0, 0, 0.12); /* portal-web MUI elevation 16 */
+    --shadow-dialog: 0px 4px 16px rgba(0, 0, 0, 0.16);                                                               /* figma 1:4127 dialog drop shadow (single-layer, extracted) */
+    --shadow-drawer: 0px 1px 1px rgba(0, 0, 0, 0.14), 0px 2px 1px rgba(0, 0, 0, 0.12), 0px 1px 3px rgba(0, 0, 0, 0.2); /* portal-web ThemeCustom.tsx MuiDrawer paper (grey1300/grey700/grey1400) */
+    --shadow-card: none;                                                                                             /* figma 592:15450 cards are flat: 1px --border-default outline, no drop shadow */
+
+    /* ================================================================
+     * Z-INDEX — MUI ladder as shipped by portal-web (ThemeCustom.tsx
+     * bumps Dialog/Popover to 1301 and PickersPopper to 1302 so popovers
+     * can layer above dialogs)
+     * ================================================================ */
+    --z-dropdown: 1000;                   /* portal-web MUI default menu/select layer */
+    --z-demo: 1050;                       /* prototype-only: floating demo panel — above page content and --z-dropdown, below --z-appbar/--z-drawer and the dialog layers (--z-modal-raised) */
+    --z-appbar: 1100;                     /* portal-web MUI zIndex.appBar */
+    --z-drawer: 1200;                     /* portal-web MUI zIndex.drawer */
+    --z-modal: 1300;                      /* portal-web MUI zIndex.modal */
+    --z-modal-raised: 1301;               /* portal-web ThemeCustom.tsx MuiDialog/MuiPopover override */
+    --z-popover-over-modal: 1302;         /* portal-web ThemeCustom.tsx MuiPickersPopper override */
+    --z-snackbar: 1400;                   /* portal-web MUI zIndex.snackbar */
+    --z-tooltip: 1500;                    /* portal-web MUI zIndex.tooltip */
+
+    /* ================================================================
+     * MOTION — v1 app.css convention (no figma or portal-web motion spec);
+     * easing matches MUI's standard curve
+     * ================================================================ */
+    --motion-fast: 120ms;                 /* v1 app.css convention */
+    --motion-base: 180ms;                 /* v1 app.css convention */
+    --motion-ease: cubic-bezier(0.4, 0, 0.2, 1); /* v1 app.css convention (= MUI easing.easeInOut) */
+}
