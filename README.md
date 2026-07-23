@@ -1,5 +1,7 @@
 # ADP terms-acceptance prototype (Client Account Authorization)
 
+**Live:** https://1-800accountant.github.io/adp-terms-acceptance-prototype/
+
 A single-page Client Portal mockup of the screen where a client reviews and
 signs the terms authorizing ADP to debit their bank account for payroll — the
 **Client Account Authorization (CAA)**. It is faithful to ADP's
