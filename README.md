@@ -55,3 +55,10 @@ CSS lives in `src/styles/app.css`. Cascade order (set in `main.tsx`):
 CAA (bank-debit authorization), happy path only. Simulated `validationErrors`,
 RAA / "All" authorization types, and real ADP API calls are out of scope. See
 `docs/plans/2026-07-22-adp-caa-terms-acceptance-design.md`.
+
+## Docs
+
+- [Feature & use-case requirements](docs/requirements.md) — what the screen does,
+  the business rules, and the use cases it serves (illustrated, non-technical).
+- [Design doc](docs/plans/2026-07-22-adp-caa-terms-acceptance-design.md) — the
+  approved design and mutation mapping.
